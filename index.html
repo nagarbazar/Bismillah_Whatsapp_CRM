@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bismillah Shop — WhatsApp Acquisition & Conversion CRM</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #0f172a;
+      --card: #162033;
+      --card-elevated: #1e293b;
+      --border: #2b3a52;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100vh;
+      background: var(--bg); color: var(--text);
+    }
+    .page-shell {
+      width: 100%; min-height: 100vh; padding: 18px 28px 32px;
+    }
+    .login-wrapper {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card {
+      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+    }
+    h2 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+    p.sub { margin: 0 0 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
+    label span.req { color: var(--danger); }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.94rem; margin-bottom: 14px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+    input[readonly] {
+      background: #070b14; color: var(--accent); font-weight: 700;
+      letter-spacing: 0.03em; cursor: not-allowed; border-color: #1e293b;
+    }
+    button {
+      padding: 11px 18px; border: none; border-radius: 9px;
+      background: var(--primary); color: #fff; font-weight: 600;
+      font-size: 0.92rem; cursor: pointer; transition: 0.15s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-full { width: 100%; }
+    .btn-sec { background: #263349; color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-sec:hover { background: #334155; }
+    .btn-wa {
+      background: #16a34a; font-size: 0.82rem; padding: 8px 14px; text-decoration: none;
+      color: #fff; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-wa:hover { background: #15803d; }
+
+    /* Top Navigation Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 14px 22px; border-radius: 14px; margin-bottom: 18px;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .agent-info { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
+    .agent-trigger {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+      padding: 6px 12px; border-radius: 9px; cursor: pointer; transition: 0.15s;
+    }
+    .agent-trigger:hover { background: rgba(16,185,129,0.2); border-color: var(--primary); }
+    .agent-trigger strong { color: var(--primary); font-size: 0.92rem; }
+    .tag-page {
+      display: inline-block; background: rgba(56,189,248,0.14); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.3); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600;
+    }
+    .tag-admin {
+      display: inline-block; background: rgba(245,158,11,0.16); color: var(--warn);
+      border: 1px solid rgba(245,158,11,0.35); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
+    }
+
+    /* Full-Width KPI Strip */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px;
+    }
+    .kpi-strip-5 {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px;
+    }
+    .kpi-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .kpi-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .kpi-box .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+
+    /* Status Breakdown Strip in Agent Dashboard */
+    .status-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    .status-mini {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .status-mini .s-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .status-mini .s-val { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+
+    /* Nav Tabs */
+    .nav-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .nav-tab {
+      flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 12px; border-radius: 11px; font-weight: 600; text-align: center; font-size: 0.92rem;
+    }
+    .nav-tab.active {
+      background: linear-gradient(180deg, #132338 0%, #0f172a 100%);
+      border-color: var(--primary); color: var(--primary);
+    }
+
+    /* Full-Page Workspace Split */
+    .workspace-grid {
+      display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; align-items: start;
+    }
+    .search-row { display: flex; gap: 8px; }
+    .search-row input { margin-bottom: 0; font-size: 1rem; letter-spacing: 0.02em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; }
+    .dash-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;
+    }
+    .dash-controls input, .dash-controls select { margin-bottom: 0; }
+
+    @media (max-width: 1080px) {
+      .kpi-strip-5, .status-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 980px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .page-shell { padding: 14px 16px 24px; }
+    }
+    @media (max-width: 640px) {
+      .kpi-strip, .kpi-strip-5, .status-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; }
+    }
+
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .pill-new { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+    .pill-exist { background: rgba(245,158,11,0.16); color: var(--warn); border: 1px solid rgba(245,158,11,0.3); }
+    .pill-ordered { background: rgba(16,185,129,0.2); color: var(--primary); border: 1px solid rgba(16,185,129,0.35); }
+    .pill-no { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 0.76rem; cursor: pointer; transition: 0.12s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+
+    .meta-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 14px;
+    }
+    .history-box {
+      background: #070b14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-size: 0.83rem; color: #cbd5e1; line-height: 1.6;
+      white-space: pre-line; max-height: 280px; overflow-y: auto;
+    }
+    .msg {
+      padding: 11px 14px; border-radius: 9px; font-size: 0.86rem; margin-top: 12px; display: none; font-weight: 500;
+    }
+    .msg.ok { display: block; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid #059669; }
+    .msg.err { display: block; background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid #dc2626; }
+
+    /* Full-Page Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; background: var(--surface); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr.lead-row { cursor: pointer; transition: 0.12s; }
+    tr.lead-row:hover { background: rgba(56,189,248,0.08); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <h2>Bismillah Shop — CRM Portal</h2>
+      <p class="sub">Sign in with your authorized email address and password to access the workspace.</p>
+
+      <label>Email Address <span class="req">*</span></label>
+      <input type="email" id="loginEmail" placeholder="name@company.com" autocomplete="email" />
+
+      <label>Password <span class="req">*</span></label>
+      <input type="password" id="loginPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter') doLogin()" />
+
+      <button id="loginBtn" class="btn-full" onclick="doLogin()">Sign In</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- MAIN FULL-PAGE WORKSPACE -->
+  <div id="appView" class="page-shell hidden">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="brand-title">
+        <span>Bismillah Shop — WhatsApp Acquisition & Conversion CRM</span>
+      </div>
+      <div class="agent-info">
+        <div class="agent-trigger" onclick="switchTab('dashboard')" title="Open Performance Dashboard">
+          <strong id="agentDisplay"></strong>
+          <span style="font-size:0.74rem; color:var(--muted);">📊 Dashboard</span>
+        </div>
+        <span id="adminBadge" class="tag-admin hidden">ADMIN ACCESS</span>
+        <span class="tag-page">Bismillah Page</span>
+        <button class="btn-sec" style="padding:7px 14px; font-size:0.82rem;" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- LIVE METRICS STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi-box"><span class="lbl">Today's Knocks</span><span class="num" id="statTodayKnocks">-</span></div>
+      <div class="kpi-box"><span class="lbl">Today's Orders</span><span class="num" id="statTodayOrders" style="color:var(--primary)">-</span></div>
+      <div class="kpi-box"><span class="lbl">Pending Follow-Ups</span><span class="num" id="statPending" style="color:var(--warn)">-</span></div>
+      <div class="kpi-box"><span class="lbl">Total Database Leads</span><span class="num" id="statTotal">-</span></div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="nav-tabs">
+      <button id="tabUpdate" class="nav-tab active" onclick="switchTab('update')">Lead Lookup & Lifecycle Update</button>
+      <button id="tabAll" class="nav-tab" onclick="switchTab('all')">Shared Leads Directory & Follow-Ups</button>
+      <button id="tabDashboard" class="nav-tab" onclick="switchTab('dashboard')">Agent Performance Dashboard</button>
+    </div>
+
+    <!-- VIEW 1: FULL-WIDTH SPLIT WORKSPACE -->
+    <div id="viewUpdate" class="workspace-grid">
+
+      <!-- LEFT COLUMN: SEARCH + AUDIT TIMELINE -->
+      <div>
+        <div class="card">
+          <h2>1. WhatsApp Number Lookup</h2>
+          <p class="sub">Paste or enter any local or international WhatsApp number (e.g., <code>+880 1310-631866</code>, <code>+91 98765 43210</code>, <code>+971 50 123 4567</code>).</p>
+
+          <div class="search-row">
+            <input type="text" id="phoneInput" placeholder="+880 1310-631866 / +91 98765 43210"
+              oninput="previewNormalized()" onkeydown="if(event.key==='Enter') lookupPhone()" />
+            <button type="button" class="btn-sec" onclick="pasteAndSearch()">Paste & Check</button>
+            <button type="button" id="checkBtn" onclick="lookupPhone()">Search</button>
+          </div>
+          <div id="normPreview" style="font-size:0.8rem; color:var(--accent); margin-top:8px; font-weight:500;"></div>
+          <div id="lookupMsg" class="msg"></div>
+        </div>
+
+        <!-- TIMELINE & METADATA CARD -->
+        <div id="timelineCard" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <span id="leadBadge" class="pill"></span>
+            <div style="display:flex; gap:8px;">
+              <a id="waDirectLink" href="#" target="_blank" class="btn-wa">Open WhatsApp</a>
+              <button type="button" class="btn-sec" style="padding:7px 12px; font-size:0.8rem;" onclick="resetSearch()">Clear / New</button>
+            </div>
+          </div>
+
+          <div id="metaInfo" class="meta-panel"></div>
+
+          <div id="historySection" class="hidden">
+            <label>Interaction Audit History</label>
+            <div id="historyBox" class="history-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: CUSTOMER PROFILE & LIFESPAN UPDATE -->
+      <div>
+        <div id="formPlaceholder" class="card" style="text-align:center; padding:48px 24px; color:var(--muted);">
+          <h2 style="color:var(--text); margin-bottom:8px;">Ready for Customer Lookup</h2>
+          <p class="sub" style="margin:0;">Search any WhatsApp number on the left to log a new acquisition knock or update an existing prospect's status.</p>
+        </div>
+
+        <div id="formCard" class="card hidden">
+          <h2>2. Prospect Profile & Status Update</h2>
+          <p class="sub">Verify customer details and select the current lifecycle stage.</p>
+
+          <div class="grid-2">
+            <div>
+              <label>WhatsApp Number (Locked)</label>
+              <input type="text" id="verifiedPhone" readonly />
+            </div>
+            <div>
+              <label>Page Source</label>
+              <select id="pageSource">
+                <option value="Bismillah Page" selected>Bismillah Page</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Customer Name (Optional)</label>
+              <input type="text" id="custName" placeholder="Full name" />
+            </div>
+            <div>
+              <label>Age (Optional)</label>
+              <input type="text" id="custAge" placeholder="e.g., 28 yrs / Baby 8m" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Gender (Optional)</label>
+              <select id="custGender">
+                <option value="">-- Select Gender --</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Child Information (Optional)</label>
+              <input type="text" id="custChild" placeholder="e.g., 1 Child (6m), 2 Children, None" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Customer Lifespan Status <span class="req">*</span></label>
+              <select id="leadStatus">
+                <option value="New enroll">New enroll</option>
+                <option value="Customer wants time">Customer wants time</option>
+                <option value="Will be knocked soon">Will be knocked soon</option>
+                <option value="Not interested">Not interested</option>
+                <option value="Ordered">Ordered</option>
+              </select>
+            </div>
+            <div>
+              <label>Next Follow-Up Date (Optional)</label>
+              <input type="date" id="nextFollowup" />
+              <div class="chips">
+                <span class="chip" onclick="setFollowupDays(1)">Tomorrow</span>
+                <span class="chip" onclick="setFollowupDays(2)">+2 Days</span>
+                <span class="chip" onclick="setFollowupDays(3)">+3 Days</span>
+              </div>
+            </div>
+          </div>
+
+          <label>Conversation Note (Optional)</label>
+          <textarea id="leadNote" rows="3" placeholder="Add product inquiry, size/quantity preference, or follow-up context..."></textarea>
+          <div class="chips">
+            <span class="chip" onclick="addQuickNote('Price & package details shared')">+ Price shared</span>
+            <span class="chip" onclick="addQuickNote('Size & weight guidance requested')">+ Size inquiry</span>
+            <span class="chip" onclick="addQuickNote('Customer requested time to confirm')">+ Will confirm later</span>
+            <span class="chip" onclick="addQuickNote('Order confirmed (COD)')">+ Order confirmed</span>
+          </div>
+
+          <button id="saveBtn" class="btn-full" onclick="saveLead()">Save & Update Record</button>
+          <div id="saveMsg" class="msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: FULL-PAGE LEADS DIRECTORY -->
+    <div id="viewAll" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">All WhatsApp Leads — Bismillah Page</h2>
+            <p class="sub" style="margin:4px 0 0;">Click any row to open the customer profile and log a follow-up update.</p>
+          </div>
+          <button type="button" class="btn-sec" style="padding:8px 14px; font-size:0.84rem;" onclick="loadAllLeads()">Refresh List</button>
+        </div>
+
+        <div class="grid-3">
+          <input type="text" id="filterSearch" placeholder="Search by phone number (+91, 01...) or customer name..." oninput="renderLeadsTable()" />
+          <select id="filterStatus" onchange="renderLeadsTable()">
+            <option value="">All Lifespan Statuses (0)</option>
+            <option value="New enroll">New enroll (0)</option>
+            <option value="Customer wants time">Customer wants time (0)</option>
+            <option value="Will be knocked soon">Will be knocked soon (0)</option>
+            <option value="Not interested">Not interested (0)</option>
+            <option value="Ordered">Ordered (0)</option>
+          </select>
+          <select id="filterPage" onchange="renderLeadsTable()">
+            <option value="Bismillah Page" selected>Bismillah Page</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>WhatsApp Number & Name</th>
+                <th>Page Source</th>
+                <th>Current Status</th>
+                <th>Next Follow-Up</th>
+                <th>First Knock</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--muted); padding:24px;">Loading records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: AGENT-WISE & ADMIN PERFORMANCE DASHBOARD -->
+    <div id="viewDashboard" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2 id="dashTitle" style="margin:0;">Agent Performance Dashboard</h2>
+            <p id="dashSubtitle" class="sub" style="margin:4px 0 0;">Track acquisition knocks, follow-up activity, and order conversions for Bismillah Page.</p>
+          </div>
+          <button type="button" class="btn-sec" style="padding:8px 14px; font-size:0.84rem;" onclick="loadAllLeads()">Refresh Metrics</button>
+        </div>
+
+        <div class="dash-controls">
+          <div id="adminAgentSelectWrap" class="hidden">
+            <label>Select Agent (Admin View)</label>
+            <select id="dashAgentSelect" onchange="renderAgentDashboard()">
+              <option value="ALL">All Agents (Team Overview)</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Date Period</label>
+            <select id="dashDatePreset" onchange="handleDashDatePreset()">
+              <option value="ALL">All Time</option>
+              <option value="TODAY">Today</option>
+              <option value="YESTERDAY">Yesterday</option>
+              <option value="LAST7">Last 7 Days</option>
+              <option value="MONTH">This Month</option>
+              <option value="CUSTOM">Custom Range</option>
+            </select>
+          </div>
+
+          <div id="dashFromWrap" class="hidden">
+            <label>From Date</label>
+            <input type="date" id="dashFromDate" onchange="renderAgentDashboard()" />
+          </div>
+
+          <div id="dashToWrap" class="hidden">
+            <label>To Date</label>
+            <input type="date" id="dashToDate" onchange="renderAgentDashboard()" />
+          </div>
+
+          <div>
+            <label>Page Filter</label>
+            <select id="dashPageFilter" onchange="renderAgentDashboard()">
+              <option value="Bismillah Page" selected>Bismillah Page</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD KPI CARDS -->
+      <div class="kpi-strip-5">
+        <div class="kpi-box"><span class="lbl">Leads Captured</span><span class="num" id="dStatKnocks">0</span></div>
+        <div class="kpi-box"><span class="lbl">Orders Closed</span><span class="num" id="dStatOrders" style="color:var(--primary)">0</span></div>
+        <div class="kpi-box"><span class="lbl">Conversion Rate</span><span class="num" id="dStatConv" style="color:var(--accent)">0.00%</span></div>
+        <div class="kpi-box"><span class="lbl">Pending Follow-Ups</span><span class="num" id="dStatPending" style="color:var(--warn)">0</span></div>
+        <div class="kpi-box"><span class="lbl">Total Audit Touches</span><span class="num" id="dStatTouches">0</span></div>
+      </div>
+
+      <!-- LIFESPAN STATUS BREAKDOWN -->
+      <div class="status-grid">
+        <div class="status-mini"><span class="s-lbl">New Enroll</span><span class="s-val" id="dStNew" style="color:var(--accent)">0</span></div>
+        <div class="status-mini"><span class="s-lbl">Wants Time</span><span class="s-val" id="dStTime" style="color:var(--warn)">0</span></div>
+        <div class="status-mini"><span class="s-lbl">Knocked Soon</span><span class="s-val" id="dStSoon">0</span></div>
+        <div class="status-mini"><span class="s-lbl">Ordered</span><span class="s-val" id="dStOrdered" style="color:var(--primary)">0</span></div>
+        <div class="status-mini"><span class="s-lbl">Not Interested</span><span class="s-val" id="dStNo" style="color:var(--danger)">0</span></div>
+      </div>
+
+      <!-- ADMIN TEAM COMPARISON TABLE (VISIBLE ONLY WHEN ADMIN SELECTS "ALL AGENTS") -->
+      <div id="adminTeamCard" class="card hidden">
+        <div style="margin-bottom:12px;">
+          <h2 style="margin:0;">Agent-Wise Performance Breakdown</h2>
+          <p class="sub" style="margin:4px 0 0;">Click any agent row to inspect their individual dashboard and leads.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent ID & Name</th>
+                <th>Assigned Page</th>
+                <th>Shift</th>
+                <th>Leads Captured</th>
+                <th>Audit Touches</th>
+                <th>Orders Closed</th>
+                <th>On-Date / Later</th>
+                <th>Pending</th>
+                <th>Conversion %</th>
+              </tr>
+            </thead>
+            <tbody id="adminTeamBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INDIVIDUAL AGENT LEADS TABLE -->
+      <div id="agentLeadsCard" class="card">
+        <div style="margin-bottom:12px;">
+          <h2 id="agentLeadsTitle" style="margin:0;">Agent Leads & Activity</h2>
+          <p class="sub" style="margin:4px 0 0;">Click any lead row to open and update the customer record.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>WhatsApp Number & Name</th>
+                <th>Page Source</th>
+                <th>Current Status</th>
+                <th>First Knock</th>
+                <th>Converted Date</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="agentLeadsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwX4WPUMOTPf02tSo333v4VKhnVM8cZ0Uvc9iFmPfvxIYoFALUnzfVnC1EbXQRDdV5o/exec";
+
+    let currentAgent = JSON.parse(sessionStorage.getItem("wa_bismillah_agent") || "null");
+    let cachedLeads = [];
+    let cachedAuditLogs = [];
+    let cachedAgents = [];
+
+    if (currentAgent) initApp();
+
+    // Universal WhatsApp Phone Normalizer (Bangladesh + International Country Codes)
+    function normalizePhoneClient(raw) {
+      if (!raw) return "";
+      let cleaned = String(raw).replace(/[\u200B-\u200F\u202A-\u202E\u00A0]/g, "").trim();
+      const hasIntlPrefix = cleaned.startsWith("+") || cleaned.startsWith("00");
+      let digits = cleaned.replace(/\D/g, "");
+
+      if (!digits) return "";
+
+      if (cleaned.startsWith("00")) {
+        digits = digits.slice(2);
+      }
+
+      // Bangladesh local 11-digit standard
+      if (/^8801[3-9]\d{8}$/.test(digits)) {
+        return "0" + digits.slice(3);
+      }
+      if (/^01[3-9]\d{8}$/.test(digits)) {
+        return digits;
+      }
+      if (!hasIntlPrefix && /^1[3-9]\d{8}$/.test(digits)) {
+        return "0" + digits;
+      }
+
+      // Any International E.164 WhatsApp number (8 to 15 digits with country code)
+      if (/^[1-9]\d{7,14}$/.test(digits)) {
+        return "+" + digits;
+      }
+
+      return "";
+    }
+
+    function getWaMeDigits(normalizedPhone) {
+      if (!normalizedPhone) return "";
+      if (/^01[3-9]\d{8}$/.test(normalizedPhone)) {
+        return "88" + normalizedPhone;
+      }
+      return normalizedPhone.replace(/\D/g, "");
+    }
+
+    function previewNormalized() {
+      const val = document.getElementById("phoneInput").value;
+      const norm = normalizePhoneClient(val);
+      const el = document.getElementById("normPreview");
+      el.textContent = norm ? `Formatted WhatsApp Number: ${norm}` : "";
+    }
+
+    async function pasteAndSearch() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById("phoneInput").value = text.trim();
+          previewNormalized();
+          lookupPhone();
+        }
+      } catch (e) {
+        showMsg("lookupMsg", "Clipboard access was blocked by the browser. Please paste using Ctrl+V.", false);
+      }
+    }
+
+    function showMsg(elId, text, isOk) {
+      const el = document.getElementById(elId);
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function clearMsg(elId) {
+      const el = document.getElementById(elId);
+      el.className = "msg";
+      el.textContent = "";
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function doLogin() {
+      clearMsg("loginMsg");
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      if (!email || !password) return showMsg("loginMsg", "Please enter both your email address and password.", false);
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true; btn.textContent = "Authenticating...";
+
+      try {
+        const data = await callApi({ action: "login", email, password });
+        if (data.success) {
+          currentAgent = data.agent;
+          sessionStorage.setItem("wa_bismillah_agent", JSON.stringify(currentAgent));
+          initApp();
+        } else {
+          showMsg("loginMsg", data.message, false);
+        }
+      } catch (e) {
+        showMsg("loginMsg", "Unable to reach the server. Please verify your network or Web App deployment.", false);
+      } finally {
+        btn.disabled = false; btn.textContent = "Sign In";
+      }
+    }
+
+    function initApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("agentDisplay").textContent = `${currentAgent.id} • ${currentAgent.name} (${currentAgent.shift})`;
+
+      const isAdmin = currentAgent.role === "Admin";
+      const adminBadge = document.getElementById("adminBadge");
+      const adminSelectWrap = document.getElementById("adminAgentSelectWrap");
+
+      if (isAdmin) {
+        adminBadge.classList.remove("hidden");
+        adminSelectWrap.classList.remove("hidden");
+      } else {
+        adminBadge.classList.add("hidden");
+        adminSelectWrap.classList.add("hidden");
+      }
+
+      loadAllLeads();
+    }
+
+    function doLogout() {
+      sessionStorage.removeItem("wa_bismillah_agent");
+      currentAgent = null;
+      location.reload();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabUpdate").classList.toggle("active", tab === "update");
+      document.getElementById("tabAll").classList.toggle("active", tab === "all");
+      document.getElementById("tabDashboard").classList.toggle("active", tab === "dashboard");
+
+      document.getElementById("viewUpdate").classList.toggle("hidden", tab !== "update");
+      document.getElementById("viewAll").classList.toggle("hidden", tab !== "all");
+      document.getElementById("viewDashboard").classList.toggle("hidden", tab !== "dashboard");
+
+      if (tab === "all") renderLeadsTable();
+      if (tab === "dashboard") renderAgentDashboard();
+    }
+
+    function resetSearch() {
+      document.getElementById("phoneInput").value = "";
+      document.getElementById("normPreview").textContent = "";
+      document.getElementById("formCard").classList.add("hidden");
+      document.getElementById("timelineCard").classList.add("hidden");
+      document.getElementById("formPlaceholder").classList.remove("hidden");
+      clearMsg("lookupMsg");
+      clearMsg("saveMsg");
+      document.getElementById("phoneInput").focus();
+    }
+
+    async function lookupPhone(directPhone) {
+      clearMsg("lookupMsg");
+      clearMsg("saveMsg");
+      document.getElementById("formCard").classList.add("hidden");
+      document.getElementById("timelineCard").classList.add("hidden");
+      document.getElementById("formPlaceholder").classList.remove("hidden");
+
+      const rawPhone = directPhone || document.getElementById("phoneInput").value.trim();
+      if (!rawPhone) return showMsg("lookupMsg", "Please enter a WhatsApp phone number to search.", false);
+
+      const btn = document.getElementById("checkBtn");
+      btn.disabled = true; btn.textContent = "Searching...";
+
+      try {
+        const data = await callApi({ action: "lookup", phone: rawPhone });
+        if (!data.success) {
+          showMsg("lookupMsg", data.message, false);
+          return;
+        }
+
+        const resolvedPhone =
+          normalizePhoneClient(data.phone) ||
+          normalizePhoneClient(data.lead && data.lead.phone) ||
+          normalizePhoneClient(rawPhone);
+
+        if (!resolvedPhone) {
+          showMsg("lookupMsg", "Invalid phone number. Include the country code for international numbers (e.g., +91...).", false);
+          return;
+        }
+
+        document.getElementById("formPlaceholder").classList.add("hidden");
+        document.getElementById("formCard").classList.remove("hidden");
+        document.getElementById("timelineCard").classList.remove("hidden");
+
+        document.getElementById("verifiedPhone").value = resolvedPhone;
+        document.getElementById("waDirectLink").href = `https://wa.me/${getWaMeDigits(resolvedPhone)}`;
+        document.getElementById("leadNote").value = "";
+        document.getElementById("nextFollowup").value = "";
+        document.getElementById("pageSource").value = "Bismillah Page";
+
+        const badge = document.getElementById("leadBadge");
+        const meta = document.getElementById("metaInfo");
+        const histSec = document.getElementById("historySection");
+        const saveBtn = document.getElementById("saveBtn");
+
+        if (!data.found) {
+          badge.textContent = "NEW PROSPECT • FIRST ENTRY";
+          badge.className = "pill pill-new";
+          meta.innerHTML = "This number is not in the database yet. Saving this form will automatically log the initial acquisition date, time, and agent.";
+
+          document.getElementById("custName").value = "";
+          document.getElementById("custAge").value = "";
+          document.getElementById("custGender").value = "";
+          document.getElementById("custChild").value = "";
+          document.getElementById("leadStatus").value = "New enroll";
+          histSec.classList.add("hidden");
+          saveBtn.disabled = false;
+        } else {
+          const L = data.lead;
+          const isOrdered = L.currentStatus === "Ordered";
+          badge.textContent = isOrdered ? "ORDERED • FINAL STATE" : `EXISTING PROSPECT • ${L.currentStatus.toUpperCase()}`;
+          badge.className = "pill " + (isOrdered ? "pill-ordered" : (L.currentStatus === "Not interested" ? "pill-no" : "pill-exist"));
+
+          meta.innerHTML =
+            `<strong>First Knock:</strong> ${L.firstKnockDateTime} (${L.firstAgentId} - ${L.firstAgentName})<br>` +
+            `<strong>Last Updated:</strong> ${L.lastUpdatedDateTime} (${L.lastAgentId} - ${L.lastAgentName})` +
+            (L.convertedDate ? `<br><strong style="color:var(--primary)">Converted On:</strong> ${L.convertedDate} by ${L.convertedById} - ${L.convertedByName}` : "");
+
+          document.getElementById("custName").value = L.customerName;
+          document.getElementById("custAge").value = L.age;
+          document.getElementById("custGender").value = L.gender;
+          document.getElementById("custChild").value = L.child;
+          document.getElementById("leadStatus").value = L.currentStatus;
+
+          document.getElementById("historyBox").textContent = L.historyLog;
+          histSec.classList.remove("hidden");
+
+          if (isOrdered && currentAgent.role !== "Admin") {
+            saveBtn.disabled = true;
+            showMsg("saveMsg", "This customer has already placed an order. Only an Admin can edit locked orders.", false);
+          } else {
+            saveBtn.disabled = false;
+          }
+        }
+      } catch (e) {
+        showMsg("lookupMsg", "Lookup failed. Please check your internet connection or Web App deployment.", false);
+      } finally {
+        btn.disabled = false; btn.textContent = "Search";
+      }
+    }
+
+    function setFollowupDays(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      document.getElementById("nextFollowup").value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function addQuickNote(text) {
+      const box = document.getElementById("leadNote");
+      box.value = box.value ? `${box.value}, ${text}` : text;
+    }
+
+    async function saveLead() {
+      clearMsg("saveMsg");
+      const phone = document.getElementById("verifiedPhone").value;
+      const customerName = document.getElementById("custName").value.trim();
+      const age = document.getElementById("custAge").value.trim();
+      const gender = document.getElementById("custGender").value;
+      const child = document.getElementById("custChild").value.trim();
+      const pageSource = "Bismillah Page";
+      const status = document.getElementById("leadStatus").value;
+      const note = document.getElementById("leadNote").value.trim();
+
+      const rawDate = document.getElementById("nextFollowup").value;
+      let nextFollowupDate = "";
+      if (rawDate) {
+        const parts = rawDate.split("-");
+        nextFollowupDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      const btn = document.getElementById("saveBtn");
+      btn.disabled = true; btn.textContent = "Saving Record...";
+
+      try {
+        const data = await callApi({
+          action: "saveLead",
+          phone,
+          customerName,
+          age,
+          gender,
+          child,
+          pageSource,
+          status,
+          nextFollowupDate,
+          note,
+          agentId: currentAgent.id,
+          agentName: currentAgent.name,
+          agentRole: currentAgent.role
+        });
+
+        if (data.success) {
+          showMsg("saveMsg", data.message, true);
+          document.getElementById("historyBox").textContent = data.historyLog;
+          document.getElementById("historySection").classList.remove("hidden");
+          document.getElementById("leadNote").value = "";
+          loadAllLeads();
+
+          if (status === "Ordered" && currentAgent.role !== "Admin") {
+            btn.disabled = true;
+          } else {
+            btn.disabled = false;
+          }
+        } else {
+          showMsg("saveMsg", data.message, false);
+          btn.disabled = false;
+        }
+      } catch (e) {
+        showMsg("saveMsg", "Failed to save record. Please check your connection and try again.", false);
+        btn.disabled = false;
+      } finally {
+        btn.textContent = "Save & Update Record";
+      }
+    }
+
+    async function loadAllLeads() {
+      try {
+        const data = await callApi({ action: "getLeads" });
+        if (data.success) {
+          cachedLeads = data.leads || [];
+          cachedAuditLogs = data.auditLogs || [];
+          cachedAgents = data.agents || [];
+
+          document.getElementById("statTodayKnocks").textContent = data.stats.todayKnocks;
+          document.getElementById("statTodayOrders").textContent = data.stats.todayOrders;
+          document.getElementById("statPending").textContent = data.stats.pendingFollowups;
+          document.getElementById("statTotal").textContent = data.stats.totalLeads;
+
+          populateAdminAgentSelector();
+          renderLeadsTable();
+          renderAgentDashboard();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function matchesBismillahPage(leadPage, filterVal) {
+      if (!filterVal) return true;
+      return !leadPage || leadPage === filterVal;
+    }
+
+    // Update Lifespan Status Dropdown Option Labels with Live Lead Counts
+    function updateStatusDropdownCounts(baseLeads) {
+      const counts = {
+        "": baseLeads.length,
+        "New enroll": 0,
+        "Customer wants time": 0,
+        "Will be knocked soon": 0,
+        "Not interested": 0,
+        "Ordered": 0
+      };
+
+      baseLeads.forEach(L => {
+        if (Object.prototype.hasOwnProperty.call(counts, L.currentStatus)) {
+          counts[L.currentStatus]++;
+        }
+      });
+
+      const select = document.getElementById("filterStatus");
+      Array.from(select.options).forEach(opt => {
+        const val = opt.value;
+        const baseLabel = val === "" ? "All Lifespan Statuses" : val;
+        opt.textContent = `${baseLabel} (${counts[val] || 0})`;
+      });
+    }
+
+    function renderLeadsTable() {
+      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+      const qNorm = normalizePhoneClient(q);
+      const st = document.getElementById("filterStatus").value;
+      const pg = document.getElementById("filterPage").value;
+
+      const pageAndSearchMatched = cachedLeads.filter(L => {
+        if (!matchesBismillahPage(L.pageSource, pg)) return false;
+        if (q) {
+          const cleanLPhone = normalizePhoneClient(L.phone) || L.phone;
+          const matchPhone = cleanLPhone.toLowerCase().includes((qNorm || q).toLowerCase());
+          const matchName = L.customerName.toLowerCase().includes(q);
+          if (!matchPhone && !matchName) return false;
+        }
+        return true;
+      });
+
+      updateStatusDropdownCounts(pageAndSearchMatched);
+
+      const filtered = pageAndSearchMatched.filter(L => {
+        if (st && L.currentStatus !== st) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("leadsTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:24px;">No matching leads found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 150).map(L => {
+        const cleanPhone = normalizePhoneClient(L.phone) || L.phone;
+        const pillCls = L.currentStatus === "Ordered" ? "pill-ordered" :
+          (L.currentStatus === "Not interested" ? "pill-no" :
+          (L.currentStatus === "New enroll" ? "pill-new" : "pill-exist"));
+
+        return `<tr class="lead-row" onclick="openLeadFromList('${cleanPhone}')">
+          <td><strong>${cleanPhone}</strong><br><span style="color:var(--muted); font-size:0.8rem;">${L.customerName || "Unnamed Prospect"}</span></td>
+          <td>${L.pageSource || "Bismillah Page"}</td>
+          <td><span class="pill ${pillCls}">${L.currentStatus}</span></td>
+          <td>${L.nextFollowupDate || "-"}</td>
+          <td style="font-size:0.8rem; color:var(--muted);">${L.firstKnockDateTime}<br>${L.firstAgentId} - ${L.firstAgentName}</td>
+          <td style="font-size:0.8rem; color:var(--muted);">${L.lastUpdatedDateTime}<br>${L.lastAgentId} - ${L.lastAgentName}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function openLeadFromList(phone) {
+      const clean = normalizePhoneClient(phone) || phone;
+      switchTab("update");
+      document.getElementById("phoneInput").value = clean;
+      previewNormalized();
+      lookupPhone(clean);
+    }
+
+    // =========================================================================
+    // AGENT-WISE & ADMIN PERFORMANCE DASHBOARD LOGIC
+    // =========================================================================
+    function populateAdminAgentSelector() {
+      if (!currentAgent || currentAgent.role !== "Admin") return;
+      const sel = document.getElementById("dashAgentSelect");
+      const currentVal = sel.value || "ALL";
+
+      const sortedAgents = [...cachedAgents].sort((a, b) => a.id.localeCompare(b.id));
+      sel.innerHTML = `<option value="ALL">All Agents (Team Overview)</option>` +
+        sortedAgents.map(a => {
+          const label = `${a.id} • ${a.name}${a.workedOn ? " (" + a.workedOn + ")" : ""}${a.terminated ? " [Terminated]" : ""}`;
+          return `<option value="${a.id}">${label}</option>`;
+        }).join("");
+
+      if (sortedAgents.some(a => a.id === currentVal) || currentVal === "ALL") {
+        sel.value = currentVal;
+      }
+    }
+
+    function handleDashDatePreset() {
+      const preset = document.getElementById("dashDatePreset").value;
+      const isCustom = preset === "CUSTOM";
+      document.getElementById("dashFromWrap").classList.toggle("hidden", !isCustom);
+      document.getElementById("dashToWrap").classList.toggle("hidden", !isCustom);
+      renderAgentDashboard();
+    }
+
+    function parseDMYDate(str) {
+      if (!str) return null;
+      const m = String(str).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (!m) return null;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    }
+
+    function getDashDateBounds() {
+      const preset = document.getElementById("dashDatePreset").value;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (preset === "TODAY") {
+        return { start: today, end: today };
+      }
+      if (preset === "YESTERDAY") {
+        const y = new Date(today);
+        y.setDate(y.getDate() - 1);
+        return { start: y, end: y };
+      }
+      if (preset === "LAST7") {
+        const s = new Date(today);
+        s.setDate(s.getDate() - 6);
+        return { start: s, end: today };
+      }
+      if (preset === "MONTH") {
+        const s = new Date(today.getFullYear(), today.getMonth(), 1);
+        return { start: s, end: today };
+      }
+      if (preset === "CUSTOM") {
+        const f = document.getElementById("dashFromDate").value;
+        const t = document.getElementById("dashToDate").value;
+        let start = null;
+        let end = null;
+        if (f) {
+          const p = f.split("-");
+          start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        }
+        if (t) {
+          const p = t.split("-");
+          end = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        }
+        return { start, end };
+      }
+      return { start: null, end: null };
+    }
+
+    function isDateInBounds(d, bounds) {
+      if (!bounds.start && !bounds.end) return true;
+      if (!d) return false;
+      if (bounds.start && d < bounds.start) return false;
+      if (bounds.end && d > bounds.end) return false;
+      return true;
+    }
+
+    function computeMetricsForAgent(agentId, pageFilter, bounds) {
+      let knocks = 0;
+      let orders = 0;
+      let onDateOrders = 0;
+      let laterOrders = 0;
+      let pending = 0;
+      const stCounts = {
+        "New enroll": 0,
+        "Customer wants time": 0,
+        "Will be knocked soon": 0,
+        "Ordered": 0,
+        "Not interested": 0
+      };
+      const relatedLeads = [];
+
+      cachedLeads.forEach(L => {
+        if (!matchesBismillahPage(L.pageSource, pageFilter)) return;
+
+        const knockDate = parseDMYDate(L.firstKnockDateTime);
+        const convDate = parseDMYDate(L.convertedDate);
+        const lastDate = parseDMYDate(L.lastUpdatedDateTime);
+        const closerId = L.convertedById || L.lastAgentId || L.firstAgentId;
+        const ownerId = L.lastAgentId || L.firstAgentId;
+
+        const isAll = agentId === "ALL";
+        const matchKnockAgent = isAll || L.firstAgentId === agentId;
+        const matchCloserAgent = isAll || closerId === agentId;
+        const matchOwnerAgent = isAll || ownerId === agentId;
+
+        if (matchKnockAgent && isDateInBounds(knockDate, bounds)) {
+          knocks++;
+        }
+
+        if (L.currentStatus === "Ordered" && matchCloserAgent && isDateInBounds(convDate, bounds)) {
+          orders++;
+          if (knockDate && convDate && knockDate.getTime() === convDate.getTime()) {
+            onDateOrders++;
+          } else {
+            laterOrders++;
+          }
+        }
+
+        const inScopeForStatus = (matchKnockAgent && isDateInBounds(knockDate, bounds)) ||
+          (matchOwnerAgent && isDateInBounds(lastDate, bounds));
+
+        if (inScopeForStatus) {
+          if (Object.prototype.hasOwnProperty.call(stCounts, L.currentStatus)) {
+            stCounts[L.currentStatus]++;
+          }
+          if (L.currentStatus === "Customer wants time" || L.currentStatus === "Will be knocked soon") {
+            pending++;
+          }
+          relatedLeads.push(L);
+        }
+      });
+
+      const phonePageMap = {};
+      cachedLeads.forEach(L => { phonePageMap[L.phone] = L.pageSource; });
+
+      let touches = 0;
+      cachedAuditLogs.forEach(log => {
+        if (!matchesBismillahPage(phonePageMap[log.phone], pageFilter)) return;
+        if (agentId !== "ALL" && log.agentId !== agentId) return;
+        const tDate = parseDMYDate(log.timestamp);
+        if (isDateInBounds(tDate, bounds)) {
+          touches++;
+        }
+      });
+
+      const convRate = knocks > 0 ? ((orders / knocks) * 100).toFixed(2) + "%" : "0.00%";
+
+      return {
+        knocks,
+        orders,
+        onDateOrders,
+        laterOrders,
+        pending,
+        touches,
+        convRate,
+        stCounts,
+        relatedLeads
+      };
+    }
+
+    function renderAgentDashboard() {
+      if (!currentAgent) return;
+      const isAdmin = currentAgent.role === "Admin";
+      const targetAgentId = isAdmin
+        ? (document.getElementById("dashAgentSelect").value || "ALL")
+        : currentAgent.id;
+
+      const pageFilter = document.getElementById("dashPageFilter").value;
+      const bounds = getDashDateBounds();
+      const metrics = computeMetricsForAgent(targetAgentId, pageFilter, bounds);
+
+      if (isAdmin && targetAgentId === "ALL") {
+        document.getElementById("dashTitle").textContent = "Admin Team Overview Dashboard — Bismillah Shop";
+        document.getElementById("dashSubtitle").textContent = "Full team acquisition, follow-up activity, and conversion metrics across all agents.";
+      } else {
+        const found = cachedAgents.find(a => a.id === targetAgentId);
+        const label = targetAgentId === currentAgent.id
+          ? `${currentAgent.id} • ${currentAgent.name}`
+          : (found ? `${found.id} • ${found.name}` : targetAgentId);
+        document.getElementById("dashTitle").textContent = `Performance Dashboard — ${label}`;
+        document.getElementById("dashSubtitle").textContent = "Individual leads captured, follow-up touches, and conversion performance.";
+      }
+
+      document.getElementById("dStatKnocks").textContent = metrics.knocks;
+      document.getElementById("dStatOrders").textContent = metrics.orders;
+      document.getElementById("dStatConv").textContent = metrics.convRate;
+      document.getElementById("dStatPending").textContent = metrics.pending;
+      document.getElementById("dStatTouches").textContent = metrics.touches;
+
+      document.getElementById("dStNew").textContent = metrics.stCounts["New enroll"];
+      document.getElementById("dStTime").textContent = metrics.stCounts["Customer wants time"];
+      document.getElementById("dStSoon").textContent = metrics.stCounts["Will be knocked soon"];
+      document.getElementById("dStOrdered").textContent = metrics.stCounts["Ordered"];
+      document.getElementById("dStNo").textContent = metrics.stCounts["Not interested"];
+
+      const adminTeamCard = document.getElementById("adminTeamCard");
+      const agentLeadsCard = document.getElementById("agentLeadsCard");
+
+      if (isAdmin && targetAgentId === "ALL") {
+        adminTeamCard.classList.remove("hidden");
+        agentLeadsCard.classList.add("hidden");
+        renderAdminComparisonTable(pageFilter, bounds);
+      } else {
+        adminTeamCard.classList.add("hidden");
+        agentLeadsCard.classList.remove("hidden");
+        renderIndividualLeadsTable(metrics.relatedLeads);
+      }
+    }
+
+    function renderAdminComparisonTable(pageFilter, bounds) {
+      const sortedAgents = [...cachedAgents].sort((a, b) => a.id.localeCompare(b.id));
+      const tbody = document.getElementById("adminTeamBody");
+
+      if (!sortedAgents.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No agent records found in Agents tab.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sortedAgents.map(ag => {
+        const m = computeMetricsForAgent(ag.id, pageFilter, bounds);
+        return `<tr class="lead-row" onclick="selectAgentInDashboard('${ag.id}')">
+          <td><strong>${ag.id}</strong> • ${ag.name}${ag.terminated ? ' <span class="pill pill-no" style="padding:2px 7px; font-size:0.68rem;">Terminated</span>' : ''}</td>
+          <td>${ag.workedOn || "Bismillah Page"}</td>
+          <td>${ag.shift || "-"}</td>
+          <td><strong>${m.knocks}</strong></td>
+          <td>${m.touches}</td>
+          <td style="color:var(--primary); font-weight:700;">${m.orders}</td>
+          <td style="font-size:0.8rem; color:var(--muted);">${m.onDateOrders} same / ${m.laterOrders} later</td>
+          <td style="color:var(--warn); font-weight:600;">${m.pending}</td>
+          <td><span class="pill ${m.orders > 0 ? 'pill-ordered' : 'pill-new'}">${m.convRate}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function selectAgentInDashboard(agentId) {
+      const sel = document.getElementById("dashAgentSelect");
+      sel.value = agentId;
+      renderAgentDashboard();
+    }
+
+    function renderIndividualLeadsTable(leadsList) {
+      const tbody = document.getElementById("agentLeadsBody");
+      if (!leadsList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:22px;">No leads found for this agent in the selected period.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leadsList.slice(0, 150).map(L => {
+        const cleanPhone = normalizePhoneClient(L.phone) || L.phone;
+        const pillCls = L.currentStatus === "Ordered" ? "pill-ordered" :
+          (L.currentStatus === "Not interested" ? "pill-no" :
+          (L.currentStatus === "New enroll" ? "pill-new" : "pill-exist"));
+
+        return `<tr class="lead-row" onclick="openLeadFromList('${cleanPhone}')">
+          <td><strong>${cleanPhone}</strong><br><span style="color:var(--muted); font-size:0.8rem;">${L.customerName || "Unnamed Prospect"}</span></td>
+          <td>${L.pageSource || "Bismillah Page"}</td>
+          <td><span class="pill ${pillCls}">${L.currentStatus}</span></td>
+          <td style="font-size:0.8rem; color:var(--muted);">${L.firstKnockDateTime}</td>
+          <td style="font-size:0.8rem; color:var(--primary); font-weight:600;">${L.convertedDate || "-"}</td>
+          <td style="font-size:0.8rem; color:var(--muted);">${L.lastUpdatedDateTime}</td>
+        </tr>`;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
