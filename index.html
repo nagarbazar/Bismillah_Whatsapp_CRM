@@ -72,7 +72,6 @@
     }
     .btn-wa:hover { background: #15803d; }
 
-    /* Top Navigation Header */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       background: var(--card); border: 1px solid var(--border);
@@ -92,13 +91,17 @@
       border: 1px solid rgba(56,189,248,0.3); padding: 4px 11px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 600;
     }
+    .tag-lead {
+      display: inline-block; background: rgba(16,185,129,0.14); color: var(--primary);
+      border: 1px solid rgba(16,185,129,0.35); padding: 4px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
+    }
     .tag-admin {
       display: inline-block; background: rgba(245,158,11,0.16); color: var(--warn);
       border: 1px solid rgba(245,158,11,0.35); padding: 4px 11px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
     }
 
-    /* Full-Width KPI Strip */
     .kpi-strip {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px;
     }
@@ -112,7 +115,6 @@
     .kpi-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
     .kpi-box .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
 
-    /* Status Breakdown Strip in Agent Dashboard */
     .status-grid {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px;
     }
@@ -123,7 +125,6 @@
     .status-mini .s-lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
     .status-mini .s-val { font-size: 1.3rem; font-weight: 700; color: var(--text); }
 
-    /* Nav Tabs */
     .nav-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
     .nav-tab {
       flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--muted);
@@ -134,7 +135,6 @@
       border-color: var(--primary); color: var(--primary);
     }
 
-    /* Full-Page Workspace Split */
     .workspace-grid {
       display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; align-items: start;
     }
@@ -191,7 +191,6 @@
     .msg.ok { display: block; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid #059669; }
     .msg.err { display: block; background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid #dc2626; }
 
-    /* Full-Page Table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -234,7 +233,8 @@
           <span style="font-size:0.74rem; color:var(--muted);">📊 Dashboard</span>
         </div>
         <span id="adminBadge" class="tag-admin hidden">ADMIN ACCESS</span>
-        <span class="tag-page">Bismillah Page</span>
+        <span id="teamLeadBadge" class="tag-lead hidden">TEAM LEAD</span>
+        <span id="pageBadge" class="tag-page hidden"></span>
         <button class="btn-sec" style="padding:7px 14px; font-size:0.82rem;" onclick="doLogout()">Sign Out</button>
       </div>
     </div>
@@ -310,9 +310,7 @@
             </div>
             <div>
               <label>Page Source</label>
-              <select id="pageSource">
-                <option value="Bismillah Page" selected>Bismillah Page</option>
-              </select>
+              <select id="pageSource"></select>
             </div>
           </div>
 
@@ -385,7 +383,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div>
-            <h2 style="margin:0;">All WhatsApp Leads — Bismillah Page</h2>
+            <h2 style="margin:0;">All WhatsApp Leads — Bismillah Shop</h2>
             <p class="sub" style="margin:4px 0 0;">Click any row to open the customer profile and log a follow-up update.</p>
           </div>
           <button type="button" class="btn-sec" style="padding:8px 14px; font-size:0.84rem;" onclick="loadAllLeads()">Refresh List</button>
@@ -402,7 +400,9 @@
             <option value="Ordered">Ordered (0)</option>
           </select>
           <select id="filterPage" onchange="renderLeadsTable()">
-            <option value="Bismillah Page" selected>Bismillah Page</option>
+            <option value="ALL">All (Bismillah Page + Blank)</option>
+            <option value="Bismillah Page">Bismillah Page</option>
+            <option value="BLANK">Blank (Team Lead)</option>
           </select>
         </div>
 
@@ -432,14 +432,14 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <div>
             <h2 id="dashTitle" style="margin:0;">Agent Performance Dashboard</h2>
-            <p id="dashSubtitle" class="sub" style="margin:4px 0 0;">Track acquisition knocks, follow-up activity, and order conversions for Bismillah Page.</p>
+            <p id="dashSubtitle" class="sub" style="margin:4px 0 0;">Track acquisition knocks, follow-up activity, and order conversions.</p>
           </div>
           <button type="button" class="btn-sec" style="padding:8px 14px; font-size:0.84rem;" onclick="loadAllLeads()">Refresh Metrics</button>
         </div>
 
         <div class="dash-controls">
           <div id="adminAgentSelectWrap" class="hidden">
-            <label>Select Agent (Admin View)</label>
+            <label>Select Agent (Team / Admin View)</label>
             <select id="dashAgentSelect" onchange="renderAgentDashboard()">
               <option value="ALL">All Agents (Team Overview)</option>
             </select>
@@ -470,7 +470,9 @@
           <div>
             <label>Page Filter</label>
             <select id="dashPageFilter" onchange="renderAgentDashboard()">
-              <option value="Bismillah Page" selected>Bismillah Page</option>
+              <option value="ALL">All (Bismillah Page + Blank)</option>
+              <option value="Bismillah Page">Bismillah Page</option>
+              <option value="BLANK">Blank (Team Lead)</option>
             </select>
           </div>
         </div>
@@ -494,7 +496,7 @@
         <div class="status-mini"><span class="s-lbl">Not Interested</span><span class="s-val" id="dStNo" style="color:var(--danger)">0</span></div>
       </div>
 
-      <!-- ADMIN TEAM COMPARISON TABLE (VISIBLE ONLY WHEN ADMIN SELECTS "ALL AGENTS") -->
+      <!-- TEAM COMPARISON TABLE -->
       <div id="adminTeamCard" class="card hidden">
         <div style="margin-bottom:12px;">
           <h2 style="margin:0;">Agent-Wise Performance Breakdown</h2>
@@ -556,7 +558,6 @@
 
     if (currentAgent) initApp();
 
-    // Universal WhatsApp Phone Normalizer (Bangladesh + International Country Codes)
     function normalizePhoneClient(raw) {
       if (!raw) return "";
       let cleaned = String(raw).replace(/[\u200B-\u200F\u202A-\u202E\u00A0]/g, "").trim();
@@ -564,35 +565,19 @@
       let digits = cleaned.replace(/\D/g, "");
 
       if (!digits) return "";
+      if (cleaned.startsWith("00")) digits = digits.slice(2);
 
-      if (cleaned.startsWith("00")) {
-        digits = digits.slice(2);
-      }
-
-      // Bangladesh local 11-digit standard
-      if (/^8801[3-9]\d{8}$/.test(digits)) {
-        return "0" + digits.slice(3);
-      }
-      if (/^01[3-9]\d{8}$/.test(digits)) {
-        return digits;
-      }
-      if (!hasIntlPrefix && /^1[3-9]\d{8}$/.test(digits)) {
-        return "0" + digits;
-      }
-
-      // Any International E.164 WhatsApp number (8 to 15 digits with country code)
-      if (/^[1-9]\d{7,14}$/.test(digits)) {
-        return "+" + digits;
-      }
+      if (/^8801[3-9]\d{8}$/.test(digits)) return "0" + digits.slice(3);
+      if (/^01[3-9]\d{8}$/.test(digits)) return digits;
+      if (!hasIntlPrefix && /^1[3-9]\d{8}$/.test(digits)) return "0" + digits;
+      if (/^[1-9]\d{7,14}$/.test(digits)) return "+" + digits;
 
       return "";
     }
 
     function getWaMeDigits(normalizedPhone) {
       if (!normalizedPhone) return "";
-      if (/^01[3-9]\d{8}$/.test(normalizedPhone)) {
-        return "88" + normalizedPhone;
-      }
+      if (/^01[3-9]\d{8}$/.test(normalizedPhone)) return "88" + normalizedPhone;
       return normalizedPhone.replace(/\D/g, "");
     }
 
@@ -662,23 +647,53 @@
       }
     }
 
+    function hasSupervisorDashboardAccess() {
+      return currentAgent && (currentAgent.role === "Admin" || !currentAgent.workedOn);
+    }
+
+    function configurePageSourceDropdown(existingLeadPage) {
+      const sel = document.getElementById("pageSource");
+      const existingClean = existingLeadPage !== undefined ? String(existingLeadPage || "").trim() : null;
+
+      if (currentAgent.role === "Admin") {
+        sel.innerHTML = `<option value="Bismillah Page">Bismillah Page</option><option value="">(Blank)</option>`;
+        sel.value = existingClean !== null ? existingClean : "Bismillah Page";
+      } else if (!currentAgent.workedOn) {
+        // Team Lead: Blank by default, can also select Bismillah Page
+        sel.innerHTML = `<option value="">(Blank — Team Lead)</option><option value="Bismillah Page">Bismillah Page</option>`;
+        sel.value = existingClean !== null ? existingClean : "";
+      } else {
+        // Page Agent: Preserve Blank if opened an existing blank Team Lead entry, otherwise default to assigned page
+        if (existingClean === "") {
+          sel.innerHTML = `<option value="">(Blank — Team Lead)</option><option value="${currentAgent.workedOn}">${currentAgent.workedOn}</option>`;
+          sel.value = "";
+        } else {
+          sel.innerHTML = `<option value="${currentAgent.workedOn}" selected>${currentAgent.workedOn}</option>`;
+        }
+      }
+    }
+
     function initApp() {
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("agentDisplay").textContent = `${currentAgent.id} • ${currentAgent.name} (${currentAgent.shift})`;
 
       const isAdmin = currentAgent.role === "Admin";
-      const adminBadge = document.getElementById("adminBadge");
-      const adminSelectWrap = document.getElementById("adminAgentSelectWrap");
+      const isTeamLead = !isAdmin && !currentAgent.workedOn;
 
-      if (isAdmin) {
-        adminBadge.classList.remove("hidden");
-        adminSelectWrap.classList.remove("hidden");
+      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
+      document.getElementById("teamLeadBadge").classList.toggle("hidden", !isTeamLead);
+
+      const pageBadge = document.getElementById("pageBadge");
+      if (!isAdmin && currentAgent.workedOn) {
+        pageBadge.textContent = currentAgent.workedOn;
+        pageBadge.classList.remove("hidden");
       } else {
-        adminBadge.classList.add("hidden");
-        adminSelectWrap.classList.add("hidden");
+        pageBadge.classList.add("hidden");
       }
 
+      document.getElementById("adminAgentSelectWrap").classList.toggle("hidden", !hasSupervisorDashboardAccess());
+      configurePageSourceDropdown();
       loadAllLeads();
     }
 
@@ -750,7 +765,6 @@
         document.getElementById("waDirectLink").href = `https://wa.me/${getWaMeDigits(resolvedPhone)}`;
         document.getElementById("leadNote").value = "";
         document.getElementById("nextFollowup").value = "";
-        document.getElementById("pageSource").value = "Bismillah Page";
 
         const badge = document.getElementById("leadBadge");
         const meta = document.getElementById("metaInfo");
@@ -758,6 +772,7 @@
         const saveBtn = document.getElementById("saveBtn");
 
         if (!data.found) {
+          configurePageSourceDropdown();
           badge.textContent = "NEW PROSPECT • FIRST ENTRY";
           badge.className = "pill pill-new";
           meta.innerHTML = "This number is not in the database yet. Saving this form will automatically log the initial acquisition date, time, and agent.";
@@ -771,6 +786,7 @@
           saveBtn.disabled = false;
         } else {
           const L = data.lead;
+          configurePageSourceDropdown(L.pageSource);
           const isOrdered = L.currentStatus === "Ordered";
           badge.textContent = isOrdered ? "ORDERED • FINAL STATE" : `EXISTING PROSPECT • ${L.currentStatus.toUpperCase()}`;
           badge.className = "pill " + (isOrdered ? "pill-ordered" : (L.currentStatus === "Not interested" ? "pill-no" : "pill-exist"));
@@ -824,7 +840,7 @@
       const age = document.getElementById("custAge").value.trim();
       const gender = document.getElementById("custGender").value;
       const child = document.getElementById("custChild").value.trim();
-      const pageSource = "Bismillah Page";
+      const pageSource = document.getElementById("pageSource").value;
       const status = document.getElementById("leadStatus").value;
       const note = document.getElementById("leadNote").value.trim();
 
@@ -901,12 +917,13 @@
       }
     }
 
-    function matchesBismillahPage(leadPage, filterVal) {
-      if (!filterVal) return true;
-      return !leadPage || leadPage === filterVal;
+    function matchesPageFilter(leadPage, filterVal) {
+      const clean = String(leadPage || "").trim().toLowerCase();
+      if (!filterVal || filterVal === "ALL") return true;
+      if (filterVal === "BLANK") return clean === "";
+      return clean === String(filterVal).trim().toLowerCase();
     }
 
-    // Update Lifespan Status Dropdown Option Labels with Live Lead Counts
     function updateStatusDropdownCounts(baseLeads) {
       const counts = {
         "": baseLeads.length,
@@ -938,7 +955,7 @@
       const pg = document.getElementById("filterPage").value;
 
       const pageAndSearchMatched = cachedLeads.filter(L => {
-        if (!matchesBismillahPage(L.pageSource, pg)) return false;
+        if (!matchesPageFilter(L.pageSource, pg)) return false;
         if (q) {
           const cleanLPhone = normalizePhoneClient(L.phone) || L.phone;
           const matchPhone = cleanLPhone.toLowerCase().includes((qNorm || q).toLowerCase());
@@ -969,7 +986,7 @@
 
         return `<tr class="lead-row" onclick="openLeadFromList('${cleanPhone}')">
           <td><strong>${cleanPhone}</strong><br><span style="color:var(--muted); font-size:0.8rem;">${L.customerName || "Unnamed Prospect"}</span></td>
-          <td>${L.pageSource || "Bismillah Page"}</td>
+          <td>${L.pageSource || '<span style="color:var(--muted);">Blank</span>'}</td>
           <td><span class="pill ${pillCls}">${L.currentStatus}</span></td>
           <td>${L.nextFollowupDate || "-"}</td>
           <td style="font-size:0.8rem; color:var(--muted);">${L.firstKnockDateTime}<br>${L.firstAgentId} - ${L.firstAgentName}</td>
@@ -986,19 +1003,17 @@
       lookupPhone(clean);
     }
 
-    // =========================================================================
-    // AGENT-WISE & ADMIN PERFORMANCE DASHBOARD LOGIC
-    // =========================================================================
     function populateAdminAgentSelector() {
-      if (!currentAgent || currentAgent.role !== "Admin") return;
+      if (!hasSupervisorDashboardAccess()) return;
       const sel = document.getElementById("dashAgentSelect");
       const currentVal = sel.value || "ALL";
 
       const sortedAgents = [...cachedAgents].sort((a, b) => a.id.localeCompare(b.id));
       sel.innerHTML = `<option value="ALL">All Agents (Team Overview)</option>` +
         sortedAgents.map(a => {
-          const label = `${a.id} • ${a.name}${a.workedOn ? " (" + a.workedOn + ")" : ""}${a.terminated ? " [Terminated]" : ""}`;
-          return `<option value="${a.id}">${label}</option>`;
+          const roleTag = a.workedOn ? ` (${a.workedOn})` : " (Team Lead)";
+          const stTag = a.terminated ? " [Terminated]" : (a.status && a.status.toLowerCase() === "shifted" ? " [Shifted]" : "");
+          return `<option value="${a.id}">${a.id} • ${a.name}${roleTag}${stTag}</option>`;
         }).join("");
 
       if (sortedAgents.some(a => a.id === currentVal) || currentVal === "ALL") {
@@ -1026,9 +1041,7 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      if (preset === "TODAY") {
-        return { start: today, end: today };
-      }
+      if (preset === "TODAY") return { start: today, end: today };
       if (preset === "YESTERDAY") {
         const y = new Date(today);
         y.setDate(y.getDate() - 1);
@@ -1046,16 +1059,9 @@
       if (preset === "CUSTOM") {
         const f = document.getElementById("dashFromDate").value;
         const t = document.getElementById("dashToDate").value;
-        let start = null;
-        let end = null;
-        if (f) {
-          const p = f.split("-");
-          start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-        }
-        if (t) {
-          const p = t.split("-");
-          end = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-        }
+        let start = null, end = null;
+        if (f) { const p = f.split("-"); start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+        if (t) { const p = t.split("-"); end = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
         return { start, end };
       }
       return { start: null, end: null };
@@ -1070,11 +1076,7 @@
     }
 
     function computeMetricsForAgent(agentId, pageFilter, bounds) {
-      let knocks = 0;
-      let orders = 0;
-      let onDateOrders = 0;
-      let laterOrders = 0;
-      let pending = 0;
+      let knocks = 0, orders = 0, onDateOrders = 0, laterOrders = 0, pending = 0;
       const stCounts = {
         "New enroll": 0,
         "Customer wants time": 0,
@@ -1085,7 +1087,7 @@
       const relatedLeads = [];
 
       cachedLeads.forEach(L => {
-        if (!matchesBismillahPage(L.pageSource, pageFilter)) return;
+        if (!matchesPageFilter(L.pageSource, pageFilter)) return;
 
         const knockDate = parseDMYDate(L.firstKnockDateTime);
         const convDate = parseDMYDate(L.convertedDate);
@@ -1098,29 +1100,20 @@
         const matchCloserAgent = isAll || closerId === agentId;
         const matchOwnerAgent = isAll || ownerId === agentId;
 
-        if (matchKnockAgent && isDateInBounds(knockDate, bounds)) {
-          knocks++;
-        }
+        if (matchKnockAgent && isDateInBounds(knockDate, bounds)) knocks++;
 
         if (L.currentStatus === "Ordered" && matchCloserAgent && isDateInBounds(convDate, bounds)) {
           orders++;
-          if (knockDate && convDate && knockDate.getTime() === convDate.getTime()) {
-            onDateOrders++;
-          } else {
-            laterOrders++;
-          }
+          if (knockDate && convDate && knockDate.getTime() === convDate.getTime()) onDateOrders++;
+          else laterOrders++;
         }
 
         const inScopeForStatus = (matchKnockAgent && isDateInBounds(knockDate, bounds)) ||
           (matchOwnerAgent && isDateInBounds(lastDate, bounds));
 
         if (inScopeForStatus) {
-          if (Object.prototype.hasOwnProperty.call(stCounts, L.currentStatus)) {
-            stCounts[L.currentStatus]++;
-          }
-          if (L.currentStatus === "Customer wants time" || L.currentStatus === "Will be knocked soon") {
-            pending++;
-          }
+          if (Object.prototype.hasOwnProperty.call(stCounts, L.currentStatus)) stCounts[L.currentStatus]++;
+          if (L.currentStatus === "Customer wants time" || L.currentStatus === "Will be knocked soon") pending++;
           relatedLeads.push(L);
         }
       });
@@ -1130,33 +1123,20 @@
 
       let touches = 0;
       cachedAuditLogs.forEach(log => {
-        if (!matchesBismillahPage(phonePageMap[log.phone], pageFilter)) return;
+        if (!matchesPageFilter(phonePageMap[log.phone], pageFilter)) return;
         if (agentId !== "ALL" && log.agentId !== agentId) return;
         const tDate = parseDMYDate(log.timestamp);
-        if (isDateInBounds(tDate, bounds)) {
-          touches++;
-        }
+        if (isDateInBounds(tDate, bounds)) touches++;
       });
 
       const convRate = knocks > 0 ? ((orders / knocks) * 100).toFixed(2) + "%" : "0.00%";
-
-      return {
-        knocks,
-        orders,
-        onDateOrders,
-        laterOrders,
-        pending,
-        touches,
-        convRate,
-        stCounts,
-        relatedLeads
-      };
+      return { knocks, orders, onDateOrders, laterOrders, pending, touches, convRate, stCounts, relatedLeads };
     }
 
     function renderAgentDashboard() {
       if (!currentAgent) return;
-      const isAdmin = currentAgent.role === "Admin";
-      const targetAgentId = isAdmin
+      const canSeeAll = hasSupervisorDashboardAccess();
+      const targetAgentId = canSeeAll
         ? (document.getElementById("dashAgentSelect").value || "ALL")
         : currentAgent.id;
 
@@ -1164,9 +1144,9 @@
       const bounds = getDashDateBounds();
       const metrics = computeMetricsForAgent(targetAgentId, pageFilter, bounds);
 
-      if (isAdmin && targetAgentId === "ALL") {
-        document.getElementById("dashTitle").textContent = "Admin Team Overview Dashboard — Bismillah Shop";
-        document.getElementById("dashSubtitle").textContent = "Full team acquisition, follow-up activity, and conversion metrics across all agents.";
+      if (canSeeAll && targetAgentId === "ALL") {
+        document.getElementById("dashTitle").textContent = "Team Overview Dashboard — Bismillah Shop";
+        document.getElementById("dashSubtitle").textContent = "Full team acquisition, follow-up activity, and conversion metrics across Bismillah Page & Team Leads.";
       } else {
         const found = cachedAgents.find(a => a.id === targetAgentId);
         const label = targetAgentId === currentAgent.id
@@ -1174,6 +1154,7 @@
           : (found ? `${found.id} • ${found.name}` : targetAgentId);
         document.getElementById("dashTitle").textContent = `Performance Dashboard — ${label}`;
         document.getElementById("dashSubtitle").textContent = "Individual leads captured, follow-up touches, and conversion performance.";
+        document.getElementById("agentLeadsTitle").textContent = `Leads & Activity — ${label}`;
       }
 
       document.getElementById("dStatKnocks").textContent = metrics.knocks;
@@ -1191,7 +1172,7 @@
       const adminTeamCard = document.getElementById("adminTeamCard");
       const agentLeadsCard = document.getElementById("agentLeadsCard");
 
-      if (isAdmin && targetAgentId === "ALL") {
+      if (canSeeAll && targetAgentId === "ALL") {
         adminTeamCard.classList.remove("hidden");
         agentLeadsCard.classList.add("hidden");
         renderAdminComparisonTable(pageFilter, bounds);
@@ -1207,15 +1188,20 @@
       const tbody = document.getElementById("adminTeamBody");
 
       if (!sortedAgents.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No agent records found in Agents tab.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No agent records found.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = sortedAgents.map(ag => {
         const m = computeMetricsForAgent(ag.id, pageFilter, bounds);
+        const pageLabel = ag.workedOn || '<span style="color:var(--primary); font-weight:600;">Blank (Team Lead)</span>';
+        const statusBadge = ag.terminated
+          ? ' <span class="pill pill-no" style="padding:2px 7px; font-size:0.68rem;">Terminated</span>'
+          : (ag.status && ag.status.toLowerCase() === "shifted" ? ' <span class="pill pill-exist" style="padding:2px 7px; font-size:0.68rem;">Shifted</span>' : '');
+
         return `<tr class="lead-row" onclick="selectAgentInDashboard('${ag.id}')">
-          <td><strong>${ag.id}</strong> • ${ag.name}${ag.terminated ? ' <span class="pill pill-no" style="padding:2px 7px; font-size:0.68rem;">Terminated</span>' : ''}</td>
-          <td>${ag.workedOn || "Bismillah Page"}</td>
+          <td><strong>${ag.id}</strong> • ${ag.name}${statusBadge}</td>
+          <td>${pageLabel}</td>
           <td>${ag.shift || "-"}</td>
           <td><strong>${m.knocks}</strong></td>
           <td>${m.touches}</td>
@@ -1248,7 +1234,7 @@
 
         return `<tr class="lead-row" onclick="openLeadFromList('${cleanPhone}')">
           <td><strong>${cleanPhone}</strong><br><span style="color:var(--muted); font-size:0.8rem;">${L.customerName || "Unnamed Prospect"}</span></td>
-          <td>${L.pageSource || "Bismillah Page"}</td>
+          <td>${L.pageSource || '<span style="color:var(--muted);">Blank</span>'}</td>
           <td><span class="pill ${pillCls}">${L.currentStatus}</span></td>
           <td style="font-size:0.8rem; color:var(--muted);">${L.firstKnockDateTime}</td>
           <td style="font-size:0.8rem; color:var(--primary); font-weight:600;">${L.convertedDate || "-"}</td>
