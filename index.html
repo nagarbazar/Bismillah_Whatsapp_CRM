@@ -110,15 +110,17 @@
     .kpi-strip {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px;
     }
-    .kpi-strip-5 {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px;
+    .kpi-strip-6 {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 18px;
     }
     .kpi-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .kpi-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-    .kpi-box .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .kpi-box .kpi-meta { display: flex; flex-direction: column; gap: 3px; }
+    .kpi-box .lbl { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+    .kpi-box .sub-lbl { font-size: 0.71rem; color: #64748b; line-height: 1.3; }
+    .kpi-box .num { font-size: 1.45rem; font-weight: 700; color: var(--text); white-space: nowrap; }
 
     .status-grid {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px;
@@ -152,15 +154,18 @@
     }
     .dash-controls input, .dash-controls select { margin-bottom: 0; }
 
+    @media (max-width: 1280px) {
+      .kpi-strip-6 { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 1080px) {
-      .kpi-strip-5, .status-grid { grid-template-columns: repeat(3, 1fr); }
+      .status-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 980px) {
       .workspace-grid { grid-template-columns: 1fr; }
       .page-shell { padding: 14px 16px 24px; }
     }
     @media (max-width: 640px) {
-      .kpi-strip, .kpi-strip-5, .status-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-strip, .kpi-strip-6, .status-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .search-row { flex-direction: column; }
     }
@@ -507,13 +512,55 @@
         </div>
       </div>
 
-      <!-- DASHBOARD KPI CARDS -->
-      <div class="kpi-strip-5">
-        <div class="kpi-box"><span class="lbl">Leads Captured</span><span class="num" id="dStatKnocks">0</span></div>
-        <div class="kpi-box"><span class="lbl">Orders Closed</span><span class="num" id="dStatOrders" style="color:var(--primary)">0</span></div>
-        <div class="kpi-box"><span class="lbl">Conversion Rate</span><span class="num" id="dStatConv" style="color:var(--accent)">0.00%</span></div>
-        <div class="kpi-box"><span class="lbl">Pending Follow-Ups</span><span class="num" id="dStatPending" style="color:var(--warn)">0</span></div>
-        <div class="kpi-box"><span class="lbl">Total Audit Touches</span><span class="num" id="dStatTouches">0</span></div>
+      <!-- DASHBOARD KPI CARDS (OPTION 3 EVALUATION) -->
+      <div class="kpi-strip-6">
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">New Leads Captured</span>
+            <span class="sub-lbl">Own acquisition</span>
+          </div>
+          <span class="num" id="dStatKnocks">0</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">Orders Closed</span>
+            <span class="sub-lbl" id="dStatOrdersBreak" style="color:var(--primary)">0 own • 0 repeat/other</span>
+          </div>
+          <span class="num" id="dStatOrders" style="color:var(--primary)">0</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">New Lead Conv %</span>
+            <span class="sub-lbl">Own Orders ÷ New Leads</span>
+          </div>
+          <span class="num" id="dStatConv" style="color:var(--accent)">0.00%</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">Closing Efficiency %</span>
+            <span class="sub-lbl" id="dStatUniqueWorked">0 unique leads worked</span>
+          </div>
+          <span class="num" id="dStatCloseEff" style="color:#a78bfa">0.00%</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">Pending Follow-Ups</span>
+            <span class="sub-lbl">Active pipeline</span>
+          </div>
+          <span class="num" id="dStatPending" style="color:var(--warn)">0</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-meta">
+            <span class="lbl">Total Audit Touches</span>
+            <span class="sub-lbl">Saved updates only</span>
+          </div>
+          <span class="num" id="dStatTouches">0</span>
+        </div>
       </div>
 
       <!-- LIFESPAN STATUS BREAKDOWN -->
@@ -538,12 +585,13 @@
                 <th>Agent ID & Name</th>
                 <th>Assigned Page</th>
                 <th>Shift</th>
-                <th>Leads Captured</th>
-                <th>Audit Touches</th>
+                <th>New Leads</th>
+                <th>Unique Worked / Touches</th>
                 <th>Orders Closed</th>
                 <th>On-Date / Later</th>
                 <th>Pending</th>
-                <th>Conversion %</th>
+                <th>New Lead Conv %</th>
+                <th>Closing Eff. %</th>
               </tr>
             </thead>
             <tbody id="adminTeamBody"></tbody>
@@ -1172,8 +1220,19 @@
       return true;
     }
 
+    function isCycleStartLog(note) {
+      return /^\[Cycle #\d+\s+Started\]/i.test(String(note || "").trim());
+    }
+
     function computeMetricsForAgent(agentId, pageFilter, bounds) {
-      let knocks = 0, orders = 0, onDateOrders = 0, laterOrders = 0, pending = 0;
+      let knocks = 0;
+      let orders = 0;
+      let ownOrders = 0;
+      let repeatOtherOrders = 0;
+      let onDateOrders = 0;
+      let laterOrders = 0;
+      let pending = 0;
+
       const stCounts = {
         "New enroll": 0,
         "Customer wants time": 0,
@@ -1208,9 +1267,20 @@
         }
       });
 
-      // Count every individual order conversion across all cycles from History_Audit
+      // Track chronological order sequence per phone across all audit logs
+      const phoneOrderSeq = {};
       const auditedOrderPhones = {};
+
       cachedAuditLogs.forEach(log => {
+        const noteStr = String(log.note || "").trim();
+        if (isCycleStartLog(noteStr)) return;
+
+        let orderSeqForEvent = 0;
+        if (log.newStatus === "Ordered" && log.oldStatus !== "Ordered") {
+          phoneOrderSeq[log.phone] = (phoneOrderSeq[log.phone] || 0) + 1;
+          orderSeqForEvent = phoneOrderSeq[log.phone];
+        }
+
         const leadRec = leadByPhone[log.phone];
         const leadPage = leadRec ? leadRec.pageSource : "";
         if (!matchesPageFilter(leadPage, pageFilter)) return;
@@ -1222,16 +1292,28 @@
         if (log.newStatus === "Ordered" && log.oldStatus !== "Ordered") {
           auditedOrderPhones[log.phone] = true;
           orders++;
+
+          const cycleMatch = noteStr.match(/\[Cycle #(\d+)/i);
+          const cycleNum = cycleMatch ? Number(cycleMatch[1]) : orderSeqForEvent;
+          const isOwnLead = Boolean(leadRec && leadRec.firstAgentId && leadRec.firstAgentId === log.agentId);
+
+          if (isOwnLead && cycleNum === 1) {
+            ownOrders++;
+          } else {
+            repeatOtherOrders++;
+          }
+
           const knockDate = leadRec ? parseDMYDate(leadRec.firstKnockDateTime) : null;
           if (knockDate && convDate && knockDate.getTime() === convDate.getTime()) onDateOrders++;
           else laterOrders++;
-        } else if (
-          log.oldStatus === "Ordered" &&
-          log.newStatus !== "Ordered" &&
-          String(log.note || "").indexOf("[Cycle #") !== 0
-        ) {
-          // Deduct only if Admin manually reverted an erroneous Ordered status (not a Repeat Order cycle start)
+        } else if (log.oldStatus === "Ordered" && log.newStatus !== "Ordered") {
+          // Deduct only if Admin manually reverted an erroneous Ordered status
           orders = Math.max(0, orders - 1);
+          if (ownOrders > 0 && repeatOtherOrders === 0) {
+            ownOrders = Math.max(0, ownOrders - 1);
+          } else if (repeatOtherOrders > 0) {
+            repeatOtherOrders = Math.max(0, repeatOtherOrders - 1);
+          }
         }
       });
 
@@ -1245,6 +1327,10 @@
           const convDate = parseDMYDate(L.convertedDate);
           if (isDateInBounds(convDate, bounds)) {
             orders++;
+            const isOwnLead = Boolean(L.firstAgentId && L.firstAgentId === closerId && Number(L.currentCycle || 1) === 1);
+            if (isOwnLead) ownOrders++;
+            else repeatOtherOrders++;
+
             const knockDate = parseDMYDate(L.firstKnockDateTime);
             if (knockDate && convDate && knockDate.getTime() === convDate.getTime()) onDateOrders++;
             else laterOrders++;
@@ -1252,17 +1338,42 @@
         }
       });
 
+      // Count actual saved updates (touches) & unique leads worked — strictly excluding [Cycle #... Started]
       let touches = 0;
+      const uniqueWorkedPhones = new Set();
+
       cachedAuditLogs.forEach(log => {
+        if (isCycleStartLog(log.note)) return;
         const leadRec = leadByPhone[log.phone];
         if (!matchesPageFilter(leadRec ? leadRec.pageSource : "", pageFilter)) return;
         if (!isAll && log.agentId !== agentId) return;
+
         const tDate = parseDMYDate(log.timestamp);
-        if (isDateInBounds(tDate, bounds)) touches++;
+        if (isDateInBounds(tDate, bounds)) {
+          touches++;
+          if (log.phone) uniqueWorkedPhones.add(log.phone);
+        }
       });
 
-      const convRate = knocks > 0 ? ((orders / knocks) * 100).toFixed(2) + "%" : "0.00%";
-      return { knocks, orders, onDateOrders, laterOrders, pending, touches, convRate, stCounts, relatedLeads };
+      const uniqueWorked = uniqueWorkedPhones.size;
+      const convRate = knocks > 0 ? ((ownOrders / knocks) * 100).toFixed(2) + "%" : "0.00%";
+      const closingEffRate = uniqueWorked > 0 ? ((orders / uniqueWorked) * 100).toFixed(2) + "%" : "0.00%";
+
+      return {
+        knocks,
+        orders,
+        ownOrders,
+        repeatOtherOrders,
+        onDateOrders,
+        laterOrders,
+        pending,
+        touches,
+        uniqueWorked,
+        convRate,
+        closingEffRate,
+        stCounts,
+        relatedLeads
+      };
     }
 
     function renderAgentDashboard() {
@@ -1291,7 +1402,10 @@
 
       document.getElementById("dStatKnocks").textContent = metrics.knocks;
       document.getElementById("dStatOrders").textContent = metrics.orders;
+      document.getElementById("dStatOrdersBreak").textContent = `${metrics.ownOrders} own • ${metrics.repeatOtherOrders} repeat/other`;
       document.getElementById("dStatConv").textContent = metrics.convRate;
+      document.getElementById("dStatCloseEff").textContent = metrics.closingEffRate;
+      document.getElementById("dStatUniqueWorked").textContent = `${metrics.uniqueWorked} unique leads worked`;
       document.getElementById("dStatPending").textContent = metrics.pending;
       document.getElementById("dStatTouches").textContent = metrics.touches;
 
@@ -1320,7 +1434,7 @@
       const tbody = document.getElementById("adminTeamBody");
 
       if (!sortedAgents.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">No agent records found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:20px;">No agent records found.</td></tr>`;
         return;
       }
 
@@ -1336,11 +1450,15 @@
           <td>${pageLabel}</td>
           <td>${ag.shift || "-"}</td>
           <td><strong>${m.knocks}</strong></td>
-          <td>${m.touches}</td>
-          <td style="color:var(--primary); font-weight:700;">${m.orders}</td>
+          <td><strong>${m.uniqueWorked}</strong> leads<br><span style="font-size:0.75rem; color:var(--muted);">${m.touches} touches</span></td>
+          <td>
+            <strong style="color:var(--primary);">${m.orders}</strong><br>
+            <span style="font-size:0.74rem; color:var(--muted);">${m.ownOrders} own • ${m.repeatOtherOrders} repeat/other</span>
+          </td>
           <td style="font-size:0.8rem; color:var(--muted);">${m.onDateOrders} same / ${m.laterOrders} later</td>
           <td style="color:var(--warn); font-weight:600;">${m.pending}</td>
-          <td><span class="pill ${m.orders > 0 ? 'pill-ordered' : 'pill-new'}">${m.convRate}</span></td>
+          <td><span class="pill ${m.ownOrders > 0 ? 'pill-new' : 'pill-exist'}">${m.convRate}</span></td>
+          <td><span class="pill ${m.orders > 0 ? 'pill-ordered' : 'pill-new'}">${m.closingEffRate}</span></td>
         </tr>`;
       }).join("");
     }
